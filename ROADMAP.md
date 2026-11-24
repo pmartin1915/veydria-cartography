@@ -247,14 +247,14 @@ Each test runs in <5s. Total suite ~25s. Cheap to maintain.
 **Files:**
 - `web/playwright.config.ts` (new)
 - `web/tests/smoke.spec.ts` (new)
-- `.github/workflows/ci.yml` — add a `playwright` job after `test`
+- `.github/workflows/ci.yml` — add a `playwright` job after `test` (ci.yml deleted in `a072da8`, 2026-06-29; run locally, see ai/STATE.md)
 
 **Size:** ~0.5 session.
 
 ### CI improvements
 
 - **Add bundle-size budget** to CI — fail if `web/dist/assets/index-*.js` exceeds 200 kB gzipped. Catches regressions like the +14 kB this cycle from drifting up unchecked.
-- **Run `tsc --noEmit` in CI.** Not currently in `.github/workflows/ci.yml` if the prior handoff is accurate — should be.
+- **Run `tsc --noEmit` in CI.** Not currently in `.github/workflows/ci.yml` if the prior handoff is accurate — should be. (ci.yml deleted in `a072da8`, 2026-06-29; the check runs locally only, see ai/STATE.md.)
 
 ---
 

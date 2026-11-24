@@ -46,8 +46,8 @@ reviewed and merged — it touches `passage.ts` which V3 does not.
 
 | Task | Evidence |
 |---|---|
-| V1: CI bundle-size budget + `tsc --noEmit` | Already in `.github/workflows/ci.yml` — `npm run build` step includes tsc; `npm run check:size` step is wired |
-| V2: Playwright smoke suite | Already in `.github/workflows/ci.yml` — the `e2e` job runs `npm run test:e2e` with Playwright and uploads the report |
+| V1: CI bundle-size budget + `tsc --noEmit` | Was in `.github/workflows/ci.yml` — `npm run build` step includes tsc; `npm run check:size` step was wired (ci.yml deleted in `a072da8`, 2026-06-29; run locally, see ai/STATE.md) |
+| V2: Playwright smoke suite | Was in `.github/workflows/ci.yml` — the `e2e` job ran `npm run test:e2e` with Playwright and uploaded the report (ci.yml deleted in `a072da8`, 2026-06-29; run locally, see ai/STATE.md) |
 
 ---
 
