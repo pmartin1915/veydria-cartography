@@ -277,7 +277,7 @@ If I had four sessions, I would spend them like this:
 
 1. **Tier 1 — Rations + supply.** Highest GM payoff. Mirrors a known-good pattern.
 2. **Tier 3a partial — Split `JourneyPlanner.tsx` into 3-4 files.** Before the planner gets any heavier. Don't try for the full 8-file split; just the lowest-hanging two or three.
-3. **Tier 2a — Fog of war.** Now that the planner is split, this is much cheaper. Wires straight into the existing annotation persistence layer.
+3. **Tier 2a — Fog of war.** Now that the planner is split, this is much cheaper. Wires straight into the existing annotation persistence layer. (shipped: 3746c7f, e34e855)
 4. **Cross-cutting — Playwright smoke + bundle budget.** Lock in the regression net before the next big feature.
 
 After that, Tier 2b (player-view rigor) and Tier 2c (multi-party) become situational — wait for the campaign itself to demand them.
