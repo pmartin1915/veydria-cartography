@@ -190,7 +190,9 @@ JourneyPlanner.tsx             (container — state, effects, layout)
 
 **Size:** ~1 session if done as pure refactor. ~2 if paired with bug-finding (you will find at least one stale closure or missed effect dep).
 
-### 3b. `journey-graph.ts` edge mutation
+### 3b. `journey-graph.ts` edge mutation — DONE (e84d956, #12)
+
+Shipped: `findRoute` clones each path edge (`{ ...p.edge }`), so the shared adjacency edges are never written; `segmentDays` lands on the copies. Tests: `journey-graph.test.ts` "graph purity (Tier 3b)". The description below is the original problem statement.
 
 `findRoute` (line 470-475) mutates `edge.segmentDays` on the shared adj-list edge instances. Today it's safe because all callers in a single render pass use the same party. Tomorrow it's a footgun for any feature that holds an edge reference across renders (e.g. "remember the last computed route for diff").
 
