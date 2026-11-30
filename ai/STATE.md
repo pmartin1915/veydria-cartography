@@ -113,3 +113,6 @@
 - The schematic ended the fourth and fifth Ndjadi channels on land, 5 km and 18 km short of the Basin shore, so the contract's mouth test (C5b) could never pass for them. Perry chose to draw both through to the shore.
 - Worldbuilder #427 changes the two curves in `geography/veydria-schematic.svg`. This branch syncs that one file, re-derives the manifest (only those two paths change) and the GeoJSON, and rebuilds the terrain: Gate S5 still passes.
 - The schematic here was copied by hand from the worldbuilder branch, because `sync-world-data.mjs` would also have pulled unrelated newer files.
+
+## 2026-11-30 worklist item 9 (Tier 4 ROADMAP bullets marked)
+- ROADMAP.md marks three Tier 4 bullets DONE: "Markdown export trims default party fields" and "Comparison cards don't show party in tooltip" (a04fb28), and "Time-of-day filter integration with encounters" (65db8df, a04fb28). Checked by reading the commits: campaign-log.ts uses describeParty/isDefaultParty, JourneyPlanner.tsx tooltip uses describeParty, encounter-roller.ts sets timeOfDay. Exhaustion bullet (Tier 4) left open: Perry's flavor call. ROADMAP "### 3d. Bundle size" item 2 (encounter code-split) still open and not marked.
