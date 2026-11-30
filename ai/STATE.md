@@ -116,3 +116,8 @@
 
 ## 2026-11-30 worklist item 9 (Tier 4 ROADMAP bullets marked)
 - ROADMAP.md marks three Tier 4 bullets DONE: "Markdown export trims default party fields" and "Comparison cards don't show party in tooltip" (a04fb28), and "Time-of-day filter integration with encounters" (65db8df, a04fb28). Checked by reading the commits: campaign-log.ts uses describeParty/isDefaultParty, JourneyPlanner.tsx tooltip uses describeParty, encounter-roller.ts sets timeOfDay. Exhaustion bullet (Tier 4) left open: Perry's flavor call. ROADMAP "### 3d. Bundle size" item 2 (encounter code-split) still open and not marked.
+
+## 2026-11-30 worklist item 10 (code-split encounters/calendar): already done, no code change
+- Before build (master 82dd772): app chunk 168.82 KiB gzip (check:size, 31.18 KiB headroom); Vite reports index 172.70 kB gzip.
+- Encounter tables are not in `generated/`; they are `public/encounters.json`, fetched at runtime by `external-encounters.ts`. `generated/calendar-events` is only reached via calendar.ts <- journey-days/JourneyPlanner (lazy); the string `oravan-nw-monsoon` appears only in `journey-days-*.js`, not `index-*.js`.
+- Nothing to move, so after == before. ROADMAP 3d item 2 annotated. A dynamic import behind the encounters tab would save nothing and would change calendar from sync to async for no gain.

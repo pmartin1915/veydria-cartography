@@ -213,7 +213,7 @@ App.css at ~7000 lines is the more interesting target. Convert to CSS modules pe
 166 kB gzip is fine but the trend is up (+14 kB from party config alone). Two cheap wins:
 
 1. **Lazy-load the JourneyPlanner.** It's the largest non-route module. `React.lazy(() => import('./components/JourneyPlanner'))` saves ~50 kB on first paint for users who never open the planner.
-2. **Code-split the encounter tables and calendar data.** They're large static JSON blobs in `generated/`. Already in their own file, just need a dynamic import behind the encounters tab.
+2. **Code-split the encounter tables and calendar data.** *(DONE in effect, verified 2026-11-30: encounter tables are `public/encounters.json`, fetched at runtime; `calendar-events` is imported only by the lazy JourneyPlanner graph and sits in the `journey-days-*.js` chunk, not the main `index-*.js` chunk. No code change needed.)* They're large static JSON blobs in `generated/`. Already in their own file, just need a dynamic import behind the encounters tab.
 
 **Size:** ~0.5 session for both.
 
