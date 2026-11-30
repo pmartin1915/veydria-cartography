@@ -223,10 +223,10 @@ App.css at ~7000 lines is the more interesting target. Convert to CSS modules pe
 
 Roll these into the next session that touches the relevant file. Don't do them as a standalone PR.
 
-- **Markdown export trims default party fields** — currently emits `Party: foot · fast pace · medium party` when only pace differs. Should mirror `isDefaultParty` logic: only include the fields that differ from default. Affects `JourneyPlanner.tsx:374-381` and `campaign-log.ts:29-36`.
-- **Comparison cards don't show party in tooltip.** When `compareMode` is on, the three card tooltips should say "Direct route with mounted party (fast pace)" not just "Click to switch to Direct route". One-line change in `JourneyPlanner.tsx:1132`.
+- **Markdown export trims default party fields** — DONE (a04fb28) — currently emits `Party: foot · fast pace · medium party` when only pace differs. Should mirror `isDefaultParty` logic: only include the fields that differ from default. Affects `JourneyPlanner.tsx:374-381` and `campaign-log.ts:29-36`.
+- **Comparison cards don't show party in tooltip.** DONE (a04fb28). When `compareMode` is on, the three card tooltips should say "Direct route with mounted party (fast pace)" not just "Click to switch to Direct route". One-line change in `JourneyPlanner.tsx:1132`.
 - **Day-by-day "exhaustion" line is a one-time roll-up, not per-day stacking.** Currently emits the same forced-march line every day, which is correct flavor but a real D&D rule stacks exhaustion levels. Could either show the running level ("Day 3: Exhaustion 2") or leave as-is (flavor text is fine). Tag the bikeshed and move on.
-- **Time-of-day filter integration with encounters.** `time-of-day.test.ts` exists; the filter affects map rendering but not encounter generation. A night-time encounter table differs from a daytime one. Wire `timeOfDay` into `generateEncounters` and the table seeding.
+- **Time-of-day filter integration with encounters.** DONE (65db8df, a04fb28). `time-of-day.test.ts` exists; the filter affects map rendering but not encounter generation. A night-time encounter table differs from a daytime one. Wire `timeOfDay` into `generateEncounters` and the table seeding.
 
 ---
 
