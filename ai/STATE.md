@@ -99,6 +99,13 @@
 - Run: `python -m generator.terrain.build <outdir> --ppu 4` (about 2 minutes), then `python -m generator.terrain.validate <outdir> --checks C1,C3,C8`.
 - Next: M2 (hydro skeleton and floodplain surface on a flat upland; Gate S5). It is the first machine check of the spec's routing design.
 
+## 2026-11-13 map hardening Phase 3 M3 built (branch feat/map-phase3-m3, not merged)
+
+- S3 (provinces.py): province weights from warped signed distances, designed profiles, scarps on the hard lines, relief noise, caps and floors, anchor stamps, the Apu-Yana cone and the sink floors.
+- S6 (climate.py): moisture streams, erodibility from rain and rock, Gate S6. S7 (lem.py): priority flood and implicit stream-power incision with the validator's lowest-neighbour receivers; the lock, rim, sinks and cone held.
+- hydro.py: bowls are cut into the upland, the cone leaves the lock, trough lowland stays off the shore rim and away from the neck. Gates S3, S5, S6 and S7 pass at 2 and 4 px/unit (seed 1) and 2 px/unit (seed 2). Spec amendments in PHASE3-SPEC section 14.
+- M3 built on branch feat/map-phase3-m3 (19dd6cb), not merged; gates S3/S5/S6/S7 per the commit body; next is its PR, then M4.
+
 ## 2026-11-12 map hardening Phase 3 M2 built (branch feat/map-phase3-m2)
 - `generator/terrain/hydro.py`: S4 (the river skeleton: canon chains, the merge rule, one trunk down distributary 3, long profiles, catchment bowls behind the two wall entries) and S5 (the lock set and a floodplain surface with no pits), with Gates S4 and S5. The upland is one flat height until M3.
 - **Gate S5 passes** at 2 and 4 px/unit, seeds 1 and 2, judged by the validator's own flood and routing: all five rivers trace along their chains to the Basin with zero fill, no core cell drains to the ocean, 100% reach the Basin at Ki-Mbuhari, 97.3% pass the neck (limit 95%). C5b still fails, as planned: the channel beds are M4. Two builds give the same hash. 124 terrain tests pass.
