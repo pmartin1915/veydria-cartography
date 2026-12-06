@@ -128,3 +128,6 @@
 - Before build (master 82dd772): app chunk 168.82 KiB gzip (check:size, 31.18 KiB headroom); Vite reports index 172.70 kB gzip.
 - Encounter tables are not in `generated/`; they are `public/encounters.json`, fetched at runtime by `external-encounters.ts`. `generated/calendar-events` is only reached via calendar.ts <- journey-days/JourneyPlanner (lazy); the string `oravan-nw-monsoon` appears only in `journey-days-*.js`, not `index-*.js`.
 - Nothing to move, so after == before. ROADMAP 3d item 2 annotated. A dynamic import behind the encounters tab would save nothing and would change calendar from sync to async for no gain.
+
+## 2026-12-06 wl9: PR #67 status check
+- Status comment left on PR #67 (https://github.com/pmartin1915/veydria-cartography/pull/67#issuecomment-7458726846): behind master 9, merges clean, terrain pytest 154 passed, web 1258 passed, check:data fails on stale coordinate-manifest (also on master). Merge/rebase is Perry's call.
