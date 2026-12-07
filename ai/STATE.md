@@ -131,3 +131,13 @@
 
 ## 2026-12-06 wl9: PR #67 status check
 - Status comment left on PR #67 (https://github.com/pmartin1915/veydria-cartography/pull/67#issuecomment-7458726846): behind master 9, merges clean, terrain pytest 154 passed, web 1258 passed, check:data fails on stale coordinate-manifest (also on master). Merge/rebase is Perry's call.
+
+## 2026-12-07 lane lift-cartography (calibre lift)
+- Stranded branches, decided by content vs origin/master: `feat/map-phase3-m1`, `-m2`, `docs/map-phase3-spec`, `fix/distributaries-reach-basin`, `feat/map-phase2-constraints`, `docs/phase2-decisions` are all superseded by squash merges #60, #61, #63, #64, #65, #66 (every file they touch is identical to master or was later changed on master). Dead, Perry may delete. `feat/map-phase3-m3` was the only unmerged work: cherry-picked here as its own commit (clean, no conflicts). Not deleted by this lane.
+- Phase 3 M1-M3 now on this branch. Pytest `generator/` 154 passed (12m43s, so opt-in); vitest 72 files / 1258 passed; e2e 20/20 in ~1 min; `check:size` ok (31 KiB headroom). **M4 is next** (not started).
+- Root test entry: `npm test` from the repo root (web unit suite). `npm run test:py` adds pytest (needs `generator/.venv` from `generator/requirements.txt`; slow), `npm run test:e2e` runs the Playwright smokes. A failing assertion makes it exit 1 (verified with a throwaway test).
+- CI: **staged, not live.** The machine's GitHub token has no `workflow` scope, so the workflow is `docs/ci/ci.yml` (unit + build + check:size, plus e2e, tests only). To activate: `git mv docs/ci/ci.yml .github/workflows/ci.yml` with a workflow-scope token. `deploy.yml` untouched.
+
+### How Claude exercises this end to end
+- Unit: `npm test` (root) or `cd web && npm test`. Size: `cd web && npm run build && npm run check:size`. Terrain: `npm run test:py`.
+- UI harness = the Playwright smokes: `cd web && npx playwright install chromium && npm run test:e2e` (20 tests, headless, ~1 min). Flake check: `npm run test:e2e:flake` (each test x3).
