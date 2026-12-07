@@ -15,6 +15,7 @@ const win = process.platform === 'win32';
 const run = (cmd, a, cwd) => {
   console.log(`\n> ${cwd.replace(root, '.')}: ${cmd} ${a.join(' ')}`);
   const r = spawnSync(cmd, a, { cwd, stdio: 'inherit', shell: win && cmd === 'npm' });
+  if (r.error) console.error(String(r.error));
   if (r.status !== 0) { console.error(`FAILED: ${cmd} ${a.join(' ')}`); process.exit(r.status || 1); }
 };
 const web = join(root, 'web');
