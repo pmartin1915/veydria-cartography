@@ -1,0 +1,10 @@
+{
+  "name": "veydria-cartography",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/test-all.mjs",
+    "test:py": "node scripts/test-all.mjs --py",
+    "test:e2e": "node scripts/test-all.mjs --e2e",
+    "check:size": "npm --prefix web run check:size"
+  }
+}
