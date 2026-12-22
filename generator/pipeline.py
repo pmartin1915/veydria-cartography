@@ -7,6 +7,8 @@ Usage:
     python pipeline.py render-map                   # GeoJSON → PNG
     python pipeline.py render-map --dpi 300          # High-res render
     python pipeline.py info                         # Print topology summary
+    python pipeline.py validate                     # Validate topology YAML against schema
+    python pipeline.py export-azgaar                # Voronoi elevation to Azgaar heightmap PNG
 """
 
 import argparse
