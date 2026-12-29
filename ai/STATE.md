@@ -25,9 +25,10 @@
 - Current build: app chunk ~161.95 KiB gzip, 38 KiB headroom.
 
 ## Data sync with worldbuilder
-- `scripts/sync-world-data.mjs` syncs canonical geography/canon/encounter data.
-- Last sync (this session): `canon.json` + `search-index.json` were stale and have been refreshed.
-- All 8 mapped files now up to date.
+- `scripts/sync-world-data.mjs` syncs canonical geography/canon/encounter data. It compares contents since 2026-12-28. Before, it compared file times, so after a fresh checkout it could call old data up to date, and the coordinate list always counted as out of date on Windows (line endings).
+- **When:** at the start of a session that works on the map, and at least once a month.
+- **How:** bring the lore to its newest `origin/master` first (`WORLDBUILDER_PATH` names another folder, such as a clean worktree). Then `node scripts/sync-world-data.mjs`, `node scripts/derive-manifest.mjs`, and `npm run check:data` in `web/`. Look at the diff of `data/veydria-topology.yaml`: places or routes that moved need a look at the map, words do not. The result goes on a branch, because a merge to master publishes the map site.
+- **Last sync:** 2026-12-28 from worldbuilder `03d081c2`. Changed: one sentence in the topology (no coordinates), `canon.json` and `search-index.json`. `check:data` passes.
 
 ## Verification (this session)
 - `npm test` → 956 passed

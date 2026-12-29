@@ -180,7 +180,7 @@ trade_routes:
     path: "Oravan archipelago → Halkar Straits → Basin ports (monsoon-gated circuit)"
     commodities: "Bulk maritime: spices, coral-stone, obsidian, re-exported Irrah dates outbound; iron inbound to archipelago"
     bottleneck: "Oravan queen-church (wave-tithe collection)"
-    consequence_if_closed: "Oravan imports collapse (no iron = no new ships). Coastal Basin access halves. Monsoon failure or queen-church succession crisis suspends all tithe-backed insurance"
+    consequence_if_closed: "Oravan imports collapse (no iron = no new ships). Coastal Basin access halves. Monsoon failure or queen-church succession crisis suspends all tithe-backed insurance. A suspension writes no new cover; hulls already at sea stay insured, but no claim is paid until a successor is seated"
 
   caravan_thread:
     endpoints: ["irrah", "basin", "ngaru_bon"]

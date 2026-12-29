@@ -651,7 +651,8 @@ function main() {
   })
   const out = renderManifest(doc)
   if (checkMode) {
-    const current = readFileSync(MANIFEST_PATH, 'utf8')
+    // Git on Windows may have written \r\n.
+    const current = readFileSync(MANIFEST_PATH, 'utf8').replaceAll('\r\n', '\n')
     if (current !== out) {
       console.error('❌ data/coordinate-manifest.yaml is out of date. Run: node scripts/derive-manifest.mjs')
       process.exit(1)

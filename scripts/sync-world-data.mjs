@@ -8,7 +8,7 @@
  * Usage: node scripts/sync-world-data.mjs [--check]
  *   --check  Verify files are in sync without copying
  */
-import { cpSync, existsSync, statSync, readFileSync, writeFileSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { dirname, join, relative, resolve } from 'path';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
@@ -82,11 +82,16 @@ const SYNC_MAP = [
 
 // yaml→json conversion keeps the web app on its familiar fetch-JSON path (no
 // in-bundle YAML parser). `yaml` is resolved from web/node_modules.
-function yamlToJson(srcPath, destPath) {
+function yamlToJson(text) {
   const requireFromWeb = createRequire(resolve(CARTOGRAPHY_PATH, 'web', 'package.json'));
   const YAML = requireFromWeb('yaml');
-  const data = YAML.parse(readFileSync(srcPath, 'utf8'));
-  writeFileSync(destPath, JSON.stringify(data, null, 2) + '\n');
+  return JSON.stringify(YAML.parse(text), null, 2) + '\n';
+}
+
+// A file as text with \n. Git on Windows may write \r\n, and a checkout gives every file a new time, so neither the bytes nor the
+// times say whether two copies hold the same.
+function readText(path) {
+  return readFileSync(path, 'utf8').replaceAll('\r\n', '\n');
 }
 
 const CHECK_MODE = process.argv.includes('--check');
@@ -95,14 +100,6 @@ function formatBytes(bytes) {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
-}
-
-function getMtime(path) {
-  try {
-    return statSync(path).mtime;
-  } catch {
-    return null;
-  }
 }
 
 console.log(CHECK_MODE
@@ -129,32 +126,29 @@ for (const { src, dest, description, optional, transform } of SYNC_MAP) {
     continue;
   }
 
-  const srcMtime = getMtime(srcPath);
-  const destMtime = getMtime(destPath);
-  const srcSize = statSync(srcPath).size;
+  const source = readText(srcPath);
+  const wanted = transform === 'yaml2json' ? yamlToJson(source) : source;
+  const isThere = existsSync(destPath);
+  const isSame = isThere && readText(destPath) === wanted;
+  const size = formatBytes(Buffer.byteLength(source));
 
   if (CHECK_MODE) {
-    if (!destMtime) {
+    if (!isThere) {
       console.log(`❌ ${relDest} — missing`);
       missing++;
-    } else if (srcMtime > destMtime) {
-      const age = Math.round((srcMtime - destMtime) / 1000 / 60);
-      console.log(`⚠️  ${relDest} — stale by ${age} min (${formatBytes(srcSize)})`);
+    } else if (!isSame) {
+      console.log(`⚠️  ${relDest} — differs from worldbuilder (${size})`);
       stale++;
     } else {
-      console.log(`✅ ${relDest} — up to date (${formatBytes(srcSize)})`);
+      console.log(`✅ ${relDest} — up to date (${size})`);
       synced++;
     }
     continue;
   }
 
   // Copy mode
-  if (!destMtime || srcMtime > destMtime) {
-    if (transform === 'yaml2json') {
-      yamlToJson(srcPath, destPath);
-    } else {
-      cpSync(srcPath, destPath);
-    }
+  if (!isSame) {
+    writeFileSync(destPath, wanted);
     console.log(`✅ Synced: ${src} → ${relDest}`);
     console.log(`   ${description}`);
     synced++;
