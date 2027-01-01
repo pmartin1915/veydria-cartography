@@ -144,7 +144,6 @@
 - UI harness = the Playwright smokes: `cd web && npx playwright install chromium && npm run test:e2e` (20 tests, headless, ~1 min). Flake check: `npm run test:e2e:flake` (each test x3).
 
 ## Waiting on Perry
-1. **Say go on merging PR #68** (Perry: "Hold it until I'm home", 2026-12-07). A merge to master runs `deploy.yml` and republishes the public map site; expected unchanged, since the PR changes the terrain generator and `data/terrain-params.yaml`, not the web app. The staged CI covers the web unit suite and Playwright smokes but NOT the 154 Python generator tests for M3, which ran once locally and passed (12m43s).
 2. **Add the `workflow` scope to the GitHub login** when at a browser: `gh auth refresh -h github.com -s workflow`. Then `docs/ci/ci.yml` can move to `.github/workflows/ci.yml`; check the `actions/upload-artifact@v7` tag exists at that point. **Perry, sweep 2026-12-29-a: yes, next time at a browser: he runs the command, then Claude moves `docs/ci/ci.yml` into `.github/workflows`.**
 
 ## Moved off Waiting on Perry (sweep 2026-12-29-a)
